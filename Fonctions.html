@@ -431,19 +431,13 @@
       .button { width: 100%; }
     }
   </style>
+  <link rel="stylesheet" href="css/menu.css">
+  <link rel="stylesheet" href="css/pajennoù.css">
 </head>
 <body>
   <div class="app">
-    <aside class="sidebar" id="sidebar" aria-label="Navigation">
-      <a class="brand" href="#top">➗ Aotomatismoù</a>
-      <a class="nav-link" href="#top">🏠 Accueil</a>
-      <p class="menu-caption">Activités</p>
-      <a class="nav-link active" href="#top" aria-current="page">📈 Fonctions · exemple</a>
-      <div class="sidebar-note">Une première proposition de page, dans la palette graphique du site.</div>
-    </aside>
+    <div id="menu-container"></div>
 
-    <button class="toggle-btn" id="menuToggle" type="button" aria-label="Ouvrir ou fermer le menu" aria-expanded="false">☰</button>
-    <div class="overlay" id="overlay"></div>
 
     <main class="main" id="top">
       <div class="container">
@@ -517,6 +511,7 @@
     <p><a href="https://github.com/MikaelBZH/Aotomatismou" target="_blank" rel="noopener">Voir le dépôt GitHub</a></p>
   </footer>
 
+  <script src="js/menu.js"></script>
   <script>
     const tableState = { xs: [], ys: [], question: null };
     const graphState = { question: null };
@@ -875,18 +870,7 @@
     document.getElementById("showGraphAnswer").addEventListener("click", showGraphCorrection);
     document.getElementById("graphType").addEventListener("change", chooseGraphQuestion);
 
-    const sidebar = document.getElementById("sidebar");
-    const overlay = document.getElementById("overlay");
-    const menuToggle = document.getElementById("menuToggle");
-    function toggleMenu() {
-      const isSmall = window.matchMedia("(max-width: 768px)").matches;
-      sidebar.classList.toggle(isSmall ? "open" : "closed");
-      overlay.classList.toggle("active", isSmall && sidebar.classList.contains("open"));
-      const expanded = isSmall ? sidebar.classList.contains("open") : !sidebar.classList.contains("closed");
-      menuToggle.setAttribute("aria-expanded", String(expanded));
-    }
-    menuToggle.addEventListener("click", toggleMenu);
-    overlay.addEventListener("click", toggleMenu);
+
 
     makeTableChallenge();
     chooseGraphQuestion();
