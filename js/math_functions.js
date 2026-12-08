@@ -23,7 +23,11 @@ function randomEntireFromInterval(min, max, digit) {
     return Number.isInteger(rounded) ? Math.trunc(rounded) : rounded;
 }
 
+function isDecimal(num, den, digit) {
+            if (den === 0) return false;
 
+            return (num * (10 ** digit)) % den === 0;
+}
 
 
 // ------------------ Fractions ------------------------------------
