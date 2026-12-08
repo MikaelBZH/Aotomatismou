@@ -23,6 +23,7 @@
                 <button class="menu-header">🎲 Merañ roadennoù</button>
                 <div class="submenu">
                     <a href="Dregantadoù.html">🎲 Dregantadoù</a>
+                    <a href="Fonctions.html">🎲 Foñksionoù</a>
                 </div>
             </div>
 
