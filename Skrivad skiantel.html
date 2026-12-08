@@ -347,11 +347,14 @@
             // --- Table structure ---
             const table = document.createElement("table");
             const baseCellWidthPx = 32;
-            const totalTableWidthPx = (digits.length + 2) * baseCellWidthPx;
+            const shift = wrongExp - correctExp;
+            const shiftLength = shift === 0 ? 0 : 2 + String(Math.abs(shift)).length;
+            const exponentCellWidthPx = Math.max(48, (String(wrongExp).length + shiftLength) * 11 + 12);
+            const totalTableWidthPx = (digits.length + 2) * baseCellWidthPx + exponentCellWidthPx;
 
             table.style.borderCollapse = "collapse";
             table.style.tableLayout = "fixed";
-            table.style.width = totalTableWidthPx;
+            table.style.width = totalTableWidthPx + "px";
             table.style.margin = "auto";
             table.style.color = "var(--ink)";
             table.style.fontSize = "1.3em";
@@ -366,8 +369,11 @@
                 dataRow.appendChild(td);
             };
             table.appendChild(dataRow);
+            const exponentCell = dataRow.children[digits.length + 2];
+            exponentCell.style.width = exponentCellWidthPx + "px";
+            exponentCell.style.whiteSpace = "nowrap";
 
-            // Positionning digits
+// Positionning digits
             for (let j = 0; j < digits.length; j++) {
                 const span = document.createElement("span");
                 span.textContent = digits[j];
@@ -438,8 +444,9 @@
                 const parentRect = container.getBoundingClientRect();
 
                 //const centerY = cellRect.top - parentRect.top + cellRect.height / 2;
-                const verticalOffset = -18; // fine-tune visually
-                comma.style.top = `${centerY + verticalOffset}px`;
+                const liveCenterY = cellRect.top - parentRect.top + cellRect.height / 2;
+                const verticalOffset = -18;
+                comma.style.top = `${liveCenterY + verticalOffset}px`;
             }
 
             // Initial vertical alignment
@@ -489,12 +496,15 @@
                     <span style="color: #e85c94ff">${add}</span>
                 </sup>`;
                     dataRow.children[digits.length + 2].appendChild(span2);
+                    adjustCommaY();
                     await new Promise(resolve => setTimeout(resolve, 500));
                 }
             }
 
             async function start() {
                 await run();
+                await new Promise(resolve => requestAnimationFrame(resolve));
+                adjustCommaY();
                 await animateComma(direction);
             }
 
